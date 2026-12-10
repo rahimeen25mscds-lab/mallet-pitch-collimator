@@ -40,6 +40,17 @@ function start(i,state){
   rays:[],fl:[]};
 }
 function floater(x,y,t,col){S.fl.push({x,y,t,col,life:1})}
+function strike(widen){
+ if(S.state!=='play')return;
+ const n=S.nodes[S.sel];
+ const ph=(S.t%BEAT)/BEAT,good=ph<0.14||ph>0.86;
+ const muted=S.damp.some(d=>d.n===S.sel&&S.t<d.mute);
+ const noise=muted?0:good?5:30;
+ n.w=widen?Math.min(200,n.w/0.8):Math.max(24,n.w*0.8);
+ n.flash=0.25;
+ floater(n.x,80,muted?'MUFFLED':good?'PERFECT':'LOUD!',muted?'#9ad':good?'#7f7':'#f86');
+ for(const s of S.sent){const f=Math.max(0.3,1-Math.abs(s.x-n.x)/500);s.alert+=noise*f}
+}
 </script>
 </body>
 </html>
