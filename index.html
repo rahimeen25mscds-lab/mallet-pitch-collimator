@@ -166,6 +166,20 @@ function draw(){
  g.globalAlpha=1;
  if(S.state!=='play')overlay();
 }
+function btn(x,y,w,t,col){g.fillStyle=col;g.fillRect(x,y,w,30);g.fillStyle='#fff';g.font='bold 13px Georgia';g.textAlign='center';g.fillText(t,x+w/2,y+20)}
+function wrap(t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line+word+' ';if(g.measureText(test).width>w&&line){g.fillText(line,x,y);line=word+' ';y+=lh}else line=test}g.fillText(line,x,y)}
+function overlay(){
+ g.fillStyle='rgba(10,5,18,.82)';g.fillRect(0,0,W,H);
+ g.fillStyle='#fff';g.textAlign='center';
+ let t,sub,act='Press Enter or click to continue';
+ if(S.state==='intro'){t=L.name;sub=L.intro}
+ else if(S.state==='clear'){t='Beam aligned!';sub='The aperture is lit. The next amphitheater awaits.'}
+ else if(S.state==='win'){t='Perfect performance!';sub='Both stages complete. The collimator sings.';act='Press Enter to play again, R to restart'}
+ else{t='Show over';sub=S.msg;act='Press R or click to retry instantly'}
+ g.font='bold 34px Georgia';g.fillText(t,W/2,200);
+ g.font='16px Georgia';wrap(sub,W/2,245,580,24);
+ g.fillStyle='#ffd34d';g.fillText(act,W/2,380);
+}
 </script>
 </body>
 </html>
