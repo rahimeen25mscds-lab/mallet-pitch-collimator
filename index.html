@@ -144,6 +144,27 @@ function draw(){
   g.fillStyle='#222';g.fillRect(s.x-18,442,36,5);
   g.fillStyle=s.alert>60?'#ff5a4a':'#ffb02e';g.fillRect(s.x-18,442,36*Math.min(1,s.alert/100),5);
  }
+
+ // HUD
+ g.fillStyle='rgba(8,4,14,.85)';g.fillRect(0,0,W,36);
+ g.fillStyle='#fff';g.font='bold 16px Georgia';g.textAlign='left';g.fillText(L.name,10,24);
+ g.font='13px Georgia';g.fillText('Hits '+S.hits+'/'+L.need+'  Stray '+S.stray,300,23);
+ g.fillStyle='#333';g.fillRect(440,11,120,16);g.fillStyle='#6bff9a';g.fillRect(440,11,120*Math.min(1,S.prog/1.5),16);
+ g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(440,11,120,16);
+ g.textAlign='right';g.font='bold 16px Georgia';g.fillStyle='#fff';g.fillText('Time '+Math.max(0,L.time-S.t).toFixed(0)+'s',W-10,24);
+ // buttons + beat
+ btn(20,484,200,'STRIKE narrow [Space]','#7a4a9a');
+ btn(230,484,150,'LOOSEN [X]','#4a6a9a');
+ const ph=(S.t%BEAT)/BEAT,good=ph<0.14||ph>0.86;
+ const rr=14+(good?10:0)+ (1-Math.min(ph,1-ph)*2)*6;
+ g.fillStyle=good?'#6bff9a':'#4a3a5a';g.beginPath();g.arc(480,499,rr,0,7);g.fill();
+ g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(480,499,24,0,7);g.stroke();
+ g.fillStyle='#fff';g.font='12px Georgia';g.textAlign='left';g.fillText('BEAT: strike when it glows',512,503);
+ // floaters
+ g.font='bold 14px Georgia';g.textAlign='center';
+ for(const f of S.fl){g.globalAlpha=Math.max(0,f.life);g.fillStyle=f.col;g.fillText(f.t,f.x,f.y)}
+ g.globalAlpha=1;
+ if(S.state!=='play')overlay();
 }
 </script>
 </body>
