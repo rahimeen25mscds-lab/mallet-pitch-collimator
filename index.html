@@ -19,6 +19,11 @@ p{margin:0;font-size:13px;opacity:.8;text-align:center;padding:0 8px}
 <p>Drag a node or W/S to move its slit · Space = strike (narrow) · X = loosen · 1-3/Tab = select · strike on the beat to stay quiet · R = restart</p>
 <script>
 const C=document.getElementById('c'),g=C.getContext('2d'),W=800,H=520,BEAT=0.6,WALL=740;
+const levels=[
+ {name:'Level 1: Warm-Up Stage',time:120,need:3,ap:{c:250,h:40},
+  nodes:[{x:280,c:200,w:170},{x:500,c:330,w:150}],sent:[],damp:[],
+  intro:'Rays fan out from the emitter. Move each slit and strike it with the mallet to narrow it, so only rays that fit the green aperture get through. Hold the alignment for 1.5 seconds.'}
+];
 </script>
 </body>
 </html>
