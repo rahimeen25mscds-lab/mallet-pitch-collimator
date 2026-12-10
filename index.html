@@ -92,6 +92,10 @@ function update(dt){
   if(r.st==='ok'){if(Math.abs(r.ey-L.ap.c)<=L.ap.h){r.st='hit';S.hits++}else{r.st='stray';S.stray++}}
   S.rays.push(r);
  }
+
+ if(S.hits>=L.need&&S.stray===0)S.prog+=dt;else S.prog=Math.max(0,S.prog-dt*1.5);
+ if(S.prog>=1.5)S.state=S.i===levels.length-1?'win':'clear';
+ else if(S.t>=L.time&&S.state==='play'){S.state='lose';S.msg='The rehearsal ran out of time.'}
 }
 </script>
 </body>
