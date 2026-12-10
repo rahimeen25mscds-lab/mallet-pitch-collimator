@@ -74,6 +74,12 @@ function update(dt){
    floater(m.x,100,'KNOCKED!','#fc6');
   }
  }
+
+ for(const s of S.sent){
+  s.x+=s.v*dt;if(s.x<100||s.x>700)s.v*=-1;
+  s.alert=Math.max(0,s.alert-6*dt);
+  if(s.alert>=100){S.state='lose';S.msg='A sentry woke to the racket!'}
+ }
 }
 </script>
 </body>
