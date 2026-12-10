@@ -51,6 +51,18 @@ function strike(widen){
  floater(n.x,80,muted?'MUFFLED':good?'PERFECT':'LOUD!',muted?'#9ad':good?'#7f7':'#f86');
  for(const s of S.sent){const f=Math.max(0.3,1-Math.abs(s.x-n.x)/500);s.alert+=noise*f}
 }
+function update(dt){
+ S.clk+=dt;
+ for(const f of S.fl){f.life-=dt;f.y-=20*dt}
+ S.fl=S.fl.filter(f=>f.life>0);
+ for(const n of S.nodes)n.flash=Math.max(0,n.flash-dt);
+ if(S.state!=='play')return;
+ S.t+=dt;
+ const k=S.keys,n=S.nodes[S.sel];
+ if(k.w||k.arrowup)n.c-=150*dt;
+ if(k.s||k.arrowdown)n.c+=150*dt;
+ n.c=Math.max(80,Math.min(430,n.c));
+}
 </script>
 </body>
 </html>
