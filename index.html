@@ -22,8 +22,7 @@ const C=document.getElementById('c'),g=C.getContext('2d'),W=800,H=520,BEAT=0.6,W
 const levels=[
  {name:'Level 1: Warm-Up Stage',time:120,need:3,ap:{c:250,h:40},
   nodes:[{x:280,c:200,w:170},{x:500,c:330,w:150}],sent:[],damp:[],
-  intro:'Rays fan out from the emitter. Move each slit and strike it with the mallet to narrow it, so only rays that fit the green aperture get through. Hold the alignment for 1.5 seconds.'}
-,
+  intro:'Rays fan out from the emitter. Move each slit and strike it with the mallet to narrow it, so only rays that fit the green aperture get through. Hold the alignment for 1.5 seconds.'},
  {name:'Level 2: Sentry Walkway',time:100,need:2,ap:{c:290,h:32},
   nodes:[{x:240,c:180,w:170},{x:420,c:340,w:160},{x:600,c:200,w:150}],
   sent:[{x:200,v:70},{x:600,v:-55}],
@@ -62,7 +61,6 @@ function update(dt){
  if(k.w||k.arrowup)n.c-=150*dt;
  if(k.s||k.arrowdown)n.c+=150*dt;
  n.c=Math.max(80,Math.min(430,n.c));
-
  for(const d of S.damp){
   const next=d.o+d.k*d.p;
   d.tele=next-S.t<1.3;
@@ -74,13 +72,11 @@ function update(dt){
    floater(m.x,100,'KNOCKED!','#fc6');
   }
  }
-
  for(const s of S.sent){
   s.x+=s.v*dt;if(s.x<100||s.x>700)s.v*=-1;
   s.alert=Math.max(0,s.alert-6*dt);
   if(s.alert>=100){S.state='lose';S.msg='A sentry woke to the racket!'}
  }
-
  S.hits=0;S.stray=0;S.rays=[];
  const ns=[...S.nodes].sort((a,b)=>a.x-b.x);
  for(let i=0;i<15;i++){
@@ -92,7 +88,6 @@ function update(dt){
   if(r.st==='ok'){if(Math.abs(r.ey-L.ap.c)<=L.ap.h){r.st='hit';S.hits++}else{r.st='stray';S.stray++}}
   S.rays.push(r);
  }
-
  if(S.hits>=L.need&&S.stray===0)S.prog+=dt;else S.prog=Math.max(0,S.prog-dt*1.5);
  if(S.prog>=1.5)S.state=S.i===levels.length-1?'win':'clear';
  else if(S.t>=L.time&&S.state==='play'){S.state='lose';S.msg='The rehearsal ran out of time.'}
@@ -112,7 +107,6 @@ function draw(){
  g.fillStyle='#2f2a1a';g.fillRect(WALL,L.ap.c-L.ap.h,16,L.ap.h*2);
  const lit=S.hits>=L.need&&S.stray===0;
  g.fillStyle=lit?'#6bff9a':'#2f8a5a';g.fillRect(WALL-4,L.ap.c-L.ap.h,6,L.ap.h*2);
-
  // rays
  g.lineWidth=2;
  for(const r of S.rays){
@@ -133,7 +127,6 @@ function draw(){
   g.fillText(String(i+1),n.x,62+(0));
   g.font='11px Georgia';g.fillText('w '+n.w.toFixed(0),n.x,462-10+0);
  });
-
  // walkway + sentries
  if(S.sent.length||true){
   g.fillStyle='#2c2238';g.fillRect(0,448,W,30);
@@ -144,7 +137,6 @@ function draw(){
   g.fillStyle='#222';g.fillRect(s.x-18,442,36,5);
   g.fillStyle=s.alert>60?'#ff5a4a':'#ffb02e';g.fillRect(s.x-18,442,36*Math.min(1,s.alert/100),5);
  }
-
  // HUD
  g.fillStyle='rgba(8,4,14,.85)';g.fillRect(0,0,W,36);
  g.fillStyle='#fff';g.font='bold 16px Georgia';g.textAlign='left';g.fillText(L.name,10,24);
@@ -212,6 +204,9 @@ C.addEventListener('pointerdown',e=>{
 });
 C.addEventListener('pointermove',e=>{if(S.drag>=0&&S.state==='play'){const p=pos(e);S.nodes[S.drag].c=Math.max(80,Math.min(430,p.y))}});
 addEventListener('pointerup',()=>{S.drag=-1});
+let last=performance.now();
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;update(dt);draw();requestAnimationFrame(loop)}
+start(0);requestAnimationFrame(loop);
 </script>
 </body>
 </html>
