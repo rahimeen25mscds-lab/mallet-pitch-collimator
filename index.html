@@ -112,6 +112,27 @@ function draw(){
  g.fillStyle='#2f2a1a';g.fillRect(WALL,L.ap.c-L.ap.h,16,L.ap.h*2);
  const lit=S.hits>=L.need&&S.stray===0;
  g.fillStyle=lit?'#6bff9a':'#2f8a5a';g.fillRect(WALL-4,L.ap.c-L.ap.h,6,L.ap.h*2);
+
+ // rays
+ g.lineWidth=2;
+ for(const r of S.rays){
+  g.strokeStyle=r.st==='hit'?'#6bff9a':r.st==='stray'?'#ff6a5a':'rgba(120,220,255,.65)';
+  g.shadowColor=g.strokeStyle;g.shadowBlur=r.st==='block'?0:8;
+  g.beginPath();g.moveTo(60,r.y0);g.lineTo(r.ex,r.ey);g.stroke();
+ }
+ g.shadowBlur=0;
+ // emitter
+ g.fillStyle='#b0a0d0';g.fillRect(36,100,24,300);
+ // nodes
+ S.nodes.forEach((n,i)=>{
+  g.fillStyle=n.flash>0?'#fff':'#c9a15a';
+  g.fillRect(n.x-7,70,14,Math.max(0,n.c-n.w/2-70));
+  g.fillRect(n.x-7,n.c+n.w/2,14,Math.max(0,445-(n.c+n.w/2)));
+  if(i===S.sel){g.strokeStyle='#ffd34d';g.lineWidth=2;g.strokeRect(n.x-11,66,22,383)}
+  g.fillStyle='#fff';g.font='bold 13px Georgia';g.textAlign='center';
+  g.fillText(String(i+1),n.x,62+(0));
+  g.font='11px Georgia';g.fillText('w '+n.w.toFixed(0),n.x,462-10+0);
+ });
 }
 </script>
 </body>
