@@ -186,6 +186,17 @@ function advance(){
  else if(S.state==='win')start(0);
  else if(S.state==='lose')start(S.i,'play');
 }
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){e.preventDefault();if(!e.repeat){if(S.state==='play')strike(false);else advance()}}
+ else if(k==='x'){if(!e.repeat)strike(true)}
+ else if(k==='enter')advance();
+ else if(k==='r')start(S.i,'play');
+ else if(k==='tab'){e.preventDefault();S.sel=(S.sel+1)%S.nodes.length}
+ else if(k>='1'&&k<='3'){if(S.nodes[+k-1])S.sel=+k-1}
+ else{S.keys[k]=true;if(k.startsWith('arrow'))e.preventDefault()}
+});
+addEventListener('keyup',e=>{S.keys[e.key.toLowerCase()]=false});
 </script>
 </body>
 </html>
