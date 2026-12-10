@@ -30,6 +30,15 @@ const levels=[
   damp:[{n:0,p:7,o:4},{n:1,p:8,o:5.5},{n:2,p:9,o:7}],
   intro:'Sentries pace the walkway and wake to loud mallet strikes. Strike on the beat (or inside a dampener pulse) to stay quiet. Off-beat dampeners flash a warning, then knock their node out of line: reposition fast.'}
 ];
+let L,S;
+function start(i,state){
+ L=levels[i];
+ S={i,t:0,clk:0,state:state||'intro',sel:0,prog:0,hits:0,stray:0,msg:'',drag:-1,keys:{},
+  nodes:L.nodes.map(n=>({...n,flash:0})),
+  sent:L.sent.map(s=>({...s,alert:0})),
+  damp:L.damp.map(d=>({...d,k:0,mute:-1,tele:false})),
+  rays:[],fl:[]};
+}
 </script>
 </body>
 </html>
