@@ -133,6 +133,17 @@ function draw(){
   g.fillText(String(i+1),n.x,62+(0));
   g.font='11px Georgia';g.fillText('w '+n.w.toFixed(0),n.x,462-10+0);
  });
+
+ // walkway + sentries
+ if(S.sent.length||true){
+  g.fillStyle='#2c2238';g.fillRect(0,448,W,30);
+  g.fillStyle='rgba(255,255,255,.12)';for(let x=0;x<W;x+=30)g.fillRect(x,462,16,2);
+ }
+ for(const s of S.sent){
+  g.fillStyle=s.alert>60?'#ff5a4a':'#e8c07a';g.beginPath();g.arc(s.x,463,10,0,7);g.fill();
+  g.fillStyle='#222';g.fillRect(s.x-18,442,36,5);
+  g.fillStyle=s.alert>60?'#ff5a4a':'#ffb02e';g.fillRect(s.x-18,442,36*Math.min(1,s.alert/100),5);
+ }
 }
 </script>
 </body>
