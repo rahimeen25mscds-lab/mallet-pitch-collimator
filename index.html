@@ -80,6 +80,18 @@ function update(dt){
   s.alert=Math.max(0,s.alert-6*dt);
   if(s.alert>=100){S.state='lose';S.msg='A sentry woke to the racket!'}
  }
+
+ S.hits=0;S.stray=0;S.rays=[];
+ const ns=[...S.nodes].sort((a,b)=>a.x-b.x);
+ for(let i=0;i<15;i++){
+  const y0=110+20*i,sl=(i-7)*0.01;let r={y0,sl,ex:WALL,ey:y0+(WALL-60)*sl,st:'ok'};
+  for(const q of ns){
+   const y=y0+(q.x-60)*sl;
+   if(Math.abs(y-q.c)>q.w/2){r.ex=q.x;r.ey=y;r.st='block';break}
+  }
+  if(r.st==='ok'){if(Math.abs(r.ey-L.ap.c)<=L.ap.h){r.st='hit';S.hits++}else{r.st='stray';S.stray++}}
+  S.rays.push(r);
+ }
 }
 </script>
 </body>
